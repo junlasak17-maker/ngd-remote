@@ -239,6 +239,12 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip is available (NGD fix)
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then choco install unzip -y --no-progress; fi
+          unzip -v | head -1
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
