@@ -1081,6 +1081,30 @@ class _CmControlPanel extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
+        // NGD: anti-scam notice shown before the user accepts a connection
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: const Color(0xFFEAF1FA),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.shield_outlined, size: 16, color: Color(0xFF234E80)),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'อนุญาตเฉพาะคนที่คุณรู้จัก เจ้าหน้าที่ NGD จะไม่ขอรหัสผ่านหรือข้อมูลบัญชีธนาคารของคุณ',
+                  style: TextStyle(
+                      fontSize: 12, color: Color(0xFF234E80), height: 1.4),
+                ),
+              ),
+            ],
+          ),
+        ),
         Offstage(
           offstage: !showElevation || !showAccept,
           child: buildButton(context, color: Colors.green[700], onClick: () {
