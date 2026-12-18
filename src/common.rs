@@ -2518,6 +2518,14 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 pub fn load_custom_client() {
     // NGD branding: fixed application name
     *config::APP_NAME.write().unwrap() = "NGDRemote".to_owned();
+    // NGD: lock the client to the NGD self-hosted server (hbb_common no longer reads
+    // RENDEZVOUS_SERVER / RS_PUB_KEY at build time, so set them here).
+    {
+        let mut ov = config::OVERWRITE_SETTINGS.write().unwrap();
+        ov.insert("custom-rendezvous-server".to_owned(), "165.22.255.1".to_owned());
+        ov.insert("relay-server".to_owned(), "165.22.255.1".to_owned());
+        ov.insert("key".to_owned(), "lXzgcM8dfakEoyM4JvDWrnW0oTZFht0Gb0B7EWCoVKw=".to_owned());
+    }
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
